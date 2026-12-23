@@ -462,9 +462,8 @@ pub fn extract_accounts(
                 _ => {}
             }
         }
-        if flag && account_name_offset.is_some() && account_name_length.is_some() {
-            let offset = account_name_offset.unwrap();
-            let length = account_name_length.unwrap();
+        if let (true, Some(offset), Some(length)) = (flag, account_name_offset, account_name_length)
+        {
             let end = offset
                 .checked_add(length)
                 .expect("offset+length already validated");
